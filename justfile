@@ -5,7 +5,7 @@ default:
 format:
     nix fmt .
 
-# Check the current configuraiton
+# Check the current configuration
 check:
     nix flake check --print-build-logs
 
