@@ -9,7 +9,7 @@ format:
 check:
     nix flake check --print-build-logs
 
-# Update Flake and commit it
+# Update Flake
 update:
     nix flake update
 
