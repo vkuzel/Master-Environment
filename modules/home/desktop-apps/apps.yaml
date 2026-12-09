@@ -9,7 +9,7 @@
 
 - workspace: 2
   check_pattern: firefox
-  cmd: firefox
+  cmd: firefox-devedition
 
 - workspace: 3
   check_pattern: jetbrains-idea

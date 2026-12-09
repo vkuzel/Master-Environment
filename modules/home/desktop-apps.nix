@@ -3,6 +3,7 @@
 {
   programs.firefox = {
     enable = true;
+    package = pkgs.firefox-devedition;
     policies = {
       DisableTelemetry = true;
       DisablePocket = true;
@@ -53,7 +54,7 @@
         "x-scheme-handler/http"
         "x-scheme-handler/https"
       ];
-      pinnedToFirefox = lib.genAttrs browserMimeTypes (_: [ "firefox.desktop" ]);
+      pinnedToFirefox = lib.genAttrs browserMimeTypes (_: [ "firefox-devedition.desktop" ]);
     in
     {
       enable = true;

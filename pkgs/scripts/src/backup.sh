@@ -11,7 +11,7 @@ prepareFirefoxBackupInto() {
   local backupDir="$tmpDir/firefox-bookmarks"
 
   mkdir "$backupDir" || error "Cannot create directory $backupDir"
-  find $HOME/.mozilla/firefox/*.default-release/bookmarkbackups \
+  find $HOME/.mozilla/firefox/*.dev-edition-default/bookmarkbackups \
     -name "bookmarks*jsonlz4" \
     -exec cp {} "$backupDir" \; || error "Cannot prepare Firefox backup!"
 
