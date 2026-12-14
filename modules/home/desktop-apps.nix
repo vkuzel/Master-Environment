@@ -11,6 +11,12 @@
       OfferToSaveLogins = false;
       AutofillCreditCardEnabled = false;
       DisableFormHistory = true;
+      Homepage = {
+        URL = "about:blank";
+        StartPage = "homepage";
+        Locked = true;
+      };
+      NewTabPage = false;
       FirefoxSuggest = {
         OnlineEnabled = false;
         Locked = true;
