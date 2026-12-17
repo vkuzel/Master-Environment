@@ -41,4 +41,5 @@ if [[ "$output1" != "$output2" ]]; then
   output1_width=$(resolve_output_width "$output1")
   output2_position_x=$(($default_output_width + $output1_width))
   swaymsg output $output2 pos $output2_position_x 0
+  echo "output $output2 pos $output2_position_x 0"
 fi
