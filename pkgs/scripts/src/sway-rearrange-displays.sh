@@ -28,7 +28,6 @@ default_output_position_x=0
 swaymsg output $default_output pos $default_output_position_x 0
 echo "output $default_output pos $default_output_position_x 0"
 
-echo "$output1"
 if [[ -n "$output1" ]]; then
   default_output_width=$(resolve_output_width "$default_output")
   output1_position_x=$default_output_width
