@@ -40,12 +40,17 @@ default_output=$(resolve_default_output)
 output1=$(resolve_output_no 1 "$default_output")
 output2=$(resolve_output_no 2 "$output1")
 
+workspaceOrderMsg="Rearranged workspaces: $default_output"
+
 toggle_file=/tmp/should-flip-sway-outputs
 if [[ -f "$toggle_file" ]]; then
 	rearrange_workspaces "$output1" "$output2"
 	rm "$toggle_file"
+	workspaceOrderMsg="$workspaceOrderMsg -> $output1 -> $output2"
 else
 	rearrange_workspaces "$output2" "$output1"
 	touch "$toggle_file"
+	workspaceOrderMsg="$workspaceOrderMsg -> $output2 -> $output1"
 fi
 
+notify-send "$workspaceOrderMsg"
