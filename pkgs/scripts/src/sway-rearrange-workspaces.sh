@@ -40,18 +40,15 @@ output0=$(resolve_output0)
 output1=$(resolve_output_no 1 "$output0")
 output2=$(resolve_output_no 2 "$output1")
 
-leftWorkspace=$output0
-centerWorkspace=$output1
-rightWorkspace=$output2
-
 toggle_file=/tmp/should-flip-sway-workspaces
 if [[ -f "$toggle_file" ]]; then
-  centerWorkspace=$output2
-  rightWorkspace=$output1
+  tmp_output=$output1
+  output1=$output2
+  output2=$tmp_output
   rm "$toggle_file"
 else
   touch "$toggle_file"
 fi
 
-rearrange_workspaces "$centerWorkspace" "$rightWorkspace"
-notify-send "Rearranged workspaces: $leftWorkspace -> $centerWorkspace -> $rightWorkspace"
+rearrange_workspaces "$output1" "$output2"
+notify-send "Rearranged workspaces: $output0 -> $output1 -> $output2"
