@@ -42,7 +42,7 @@ output2=$(resolve_output_no 2 "$output1")
 
 workspaceOrderMsg="Rearranged workspaces: $default_output"
 
-toggle_file=/tmp/should-flip-sway-outputs
+toggle_file=/tmp/should-flip-sway-workspaces
 if [[ -f "$toggle_file" ]]; then
 	rearrange_workspaces "$output1" "$output2"
 	rm "$toggle_file"
