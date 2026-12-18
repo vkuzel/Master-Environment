@@ -74,6 +74,8 @@ class CopilotRunner:
                 "--setenv", "PATH", env.get("PATH", ""),
                 "--setenv", "TERM", env.get("TERM", ""),
                 "--setenv", "COLORTERM", env.get("COLORTERM", ""),
+                "--setenv", "EDITOR", env.get("EDITOR", ""),
+                "--setenv", "VISUAL", env.get("VISUAL", ""),
 
                 "--bind", copilot_dir, copilot_dir,
                 "--bind", copilot_cache_dir, copilot_cache_dir,
