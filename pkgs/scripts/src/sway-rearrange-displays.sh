@@ -36,13 +36,11 @@ fi
 
 output0_position_x=0
 swaymsg output $output0 pos $output0_position_x 0
-displayOrderMsg="Rearranged displays: $output0"
 
 if [[ -n "$output1" ]]; then
   output0_width=$(resolve_output_width "$output0")
   output1_position_x=$output0_width
   swaymsg output $output1 pos $output1_position_x 0
-  displayOrderMsg="$displayOrderMsg -> $output1"
 fi
 
 if [[ "$output1" != "$output2" ]]; then
@@ -50,7 +48,6 @@ if [[ "$output1" != "$output2" ]]; then
   output1_width=$(resolve_output_width "$output1")
   output2_position_x=$(($output0_width + $output1_width))
   swaymsg output $output2 pos $output2_position_x 0
-  displayOrderMsg="$displayOrderMsg -> $output2"
 fi
 
-notify-send "$displayOrderMsg"
+notify-send "Rearranged displays: $output0 -> $output1 -> $output2"
