@@ -24,6 +24,16 @@ output0=$(resolve_output0)
 output1=$(resolve_output_no 1 "$output0")
 output2=$(resolve_output_no 2 "$output1")
 
+toggle_file=/tmp/should-flip-sway-displays
+if [[ -f "$toggle_file" ]]; then
+  tmp_output=$output1
+  output1=$output2
+  output2=$tmp_output
+  rm "$toggle_file"
+else
+  touch "$toggle_file"
+fi
+
 output0_position_x=0
 swaymsg output $output0 pos $output0_position_x 0
 displayOrderMsg="Rearranged displays: $output0"
