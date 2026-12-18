@@ -2,16 +2,16 @@
 
 outputs=$(swaymsg -r -t get_outputs | jq -r '.[].name')
 
-resolve_default_output() {
+resolve_output0() {
 	echo "$outputs" | grep -E '^eDP-[0-9]$'
 }
 
 resolve_output_no() {
 	local number=$1
-	local default_output=$2
+	local output0=$2
 	echo "$outputs" \
 		| grep -E '^DP-[0-9]+$'\
-		| awk "NR==$number{print; found=1} END{if (!found) print \"$default_output\"}"
+		| awk "NR==$number{print; found=1} END{if (!found) print \"$output0\"}"
 }
 
 resolve_output_width() {
@@ -20,25 +20,25 @@ resolve_output_width() {
     | jq ".[] | select(.name == \"$output\") | .current_mode.width"
 }
 
-default_output=$(resolve_default_output)
-output1=$(resolve_output_no 1 "$default_output")
+output0=$(resolve_output0)
+output1=$(resolve_output_no 1 "$output0")
 output2=$(resolve_output_no 2 "$output1")
 
-default_output_position_x=0
-swaymsg output $default_output pos $default_output_position_x 0
-displayOrderMsg="Rearranged displays: $default_output"
+output0_position_x=0
+swaymsg output $output0 pos $output0_position_x 0
+displayOrderMsg="Rearranged displays: $output0"
 
 if [[ -n "$output1" ]]; then
-  default_output_width=$(resolve_output_width "$default_output")
-  output1_position_x=$default_output_width
+  output0_width=$(resolve_output_width "$output0")
+  output1_position_x=$output0_width
   swaymsg output $output1 pos $output1_position_x 0
   displayOrderMsg="$displayOrderMsg -> $output1"
 fi
 
 if [[ "$output1" != "$output2" ]]; then
-  default_output_width=$(resolve_output_width "$default_output")
+  output0_width=$(resolve_output_width "$output0")
   output1_width=$(resolve_output_width "$output1")
-  output2_position_x=$(($default_output_width + $output1_width))
+  output2_position_x=$(($output0_width + $output1_width))
   swaymsg output $output2 pos $output2_position_x 0
   displayOrderMsg="$displayOrderMsg -> $output2"
 fi
