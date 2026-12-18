@@ -2,7 +2,7 @@
 
 outputs=$(swaymsg -r -t get_outputs | jq -r '.[].name')
 
-resolve_output0() {
+resolve_output_no0() {
 	echo "$outputs" | grep -E '^eDP-[0-9]$'
 }
 
@@ -36,7 +36,7 @@ rearrange_workspaces() {
 	"
 }
 
-output0=$(resolve_output0)
+output0=$(resolve_output_no0)
 output1=$(resolve_output_no 1 "$output0")
 output2=$(resolve_output_no 2 "$output1")
 
