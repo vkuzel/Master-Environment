@@ -2,16 +2,16 @@
 
 outputs=$(swaymsg -r -t get_outputs | jq -r '.[].name')
 
-resolve_default_output() {
+resolve_output0() {
 	echo "$outputs" | grep -E '^eDP-[0-9]$'
 }
 
 resolve_output_no() {
 	local number=$1
-	local default_output=$2
+	local output0=$2
 	echo "$outputs" \
 		| grep -E '^DP-[0-9]+$'\
-		| awk "NR==$number{print; found=1} END{if (!found) print \"$default_output\"}"
+		| awk "NR==$number{print; found=1} END{if (!found) print \"$output0\"}"
 }
 
 rearrange_workspaces() {
@@ -36,11 +36,11 @@ rearrange_workspaces() {
 	"
 }
 
-default_output=$(resolve_default_output)
-output1=$(resolve_output_no 1 "$default_output")
+output0=$(resolve_output0)
+output1=$(resolve_output_no 1 "$output0")
 output2=$(resolve_output_no 2 "$output1")
 
-workspaceOrderMsg="Rearranged workspaces: $default_output"
+workspaceOrderMsg="Rearranged workspaces: $output0"
 
 toggle_file=/tmp/should-flip-sway-workspaces
 if [[ -f "$toggle_file" ]]; then
