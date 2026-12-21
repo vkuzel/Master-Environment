@@ -1,9 +1,9 @@
 { github-copilot-cli, fetchurl }:
 
 let
-  version = "1.0.101";
+  version = "1.0.129";
   # nix store prefetch-file --json <url> | jq -r .hash
-  hash = "sha256-IfdUNgu+pHFivX3otJbBanyvGZu3LImeMcC7VTNexYU=";
+  hash = "sha256-ECSnsuUldhc7sHdzoZB404UAEQ9G1y7GsWfeGAIPngM=";
 in
 
 github-copilot-cli.overrideAttrs (old: {
