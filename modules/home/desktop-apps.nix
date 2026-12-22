@@ -10,7 +10,14 @@
       PasswordManagerEnabled = false;
       OfferToSaveLogins = false;
       AutofillCreditCardEnabled = false;
+      AutofillAddressEnabled = false;
       DisableFormHistory = true;
+      Permissions = {
+        Location = {
+          BlockNewRequests = true;
+          Locked = true;
+        };
+      };
       Homepage = {
         URL = "about:blank";
         StartPage = "homepage";
