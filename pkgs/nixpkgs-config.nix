@@ -11,4 +11,9 @@ lib:
       "twingate"
       "veracrypt"
     ];
+
+  # Needed by (current version of) libvirt
+  config.permittedInsecurePackages = [
+    "cloud-hypervisor-53.1"
+  ];
 }
