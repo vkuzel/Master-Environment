@@ -111,7 +111,7 @@
 
   xdg.desktopEntries.matrix-box = {
     name = "Matrix Box";
-    exec = "${pkgs.masterEnvironmentScripts.matrix-box}/bin/matrix-box";
+    exec = "${pkgs.foot}/bin/foot --title=Matrix-Box -e ${pkgs.cmatrix}/bin/cmatrix -su 9";
     terminal = false;
     categories = [ "Utility" ];
     settings.StartupNotify = "false";
