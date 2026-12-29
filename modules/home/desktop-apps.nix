@@ -98,6 +98,7 @@
     rhythmbox # iPod shuffle
     signal-desktop
     simple-scan
+    sweethome3d.application
     transmission_4
   ];
 
