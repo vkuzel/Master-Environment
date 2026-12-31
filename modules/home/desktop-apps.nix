@@ -93,6 +93,7 @@
   };
 
   home.packages = with pkgs; [
+    freecad
     gimp3
     libreoffice
     rhythmbox # iPod shuffle
