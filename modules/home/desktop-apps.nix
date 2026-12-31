@@ -1,5 +1,11 @@
 { lib, pkgs, ... }:
 
+let
+  sweetHome3dMcpPlugin = pkgs.fetchurl {
+    url = "https://github.com/grimashevich/sweethome3d-mcp-server/releases/download/v1.3.0/sh3d-mcp-plugin-1.3.0.sh3p";
+    hash = "sha256-8VJOThGX7HhfHKwUfFu5uW+0ThZn84breKdQ+96Op48=";
+  };
+in
 {
   programs.firefox = {
     enable = true;
@@ -91,6 +97,9 @@
     enable = true;
     profiles.default.isDefault = true;
   };
+
+  home.file.".eteks/sweethome3d/plugins/sh3d-mcp-plugin-1.3.0.sh3p".source =
+    sweetHome3dMcpPlugin;
 
   home.packages = with pkgs; [
     freecad
