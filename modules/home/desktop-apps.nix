@@ -99,7 +99,12 @@
     rhythmbox # iPod shuffle
     signal-desktop
     simple-scan
-    sweethome3d.application
+    (sweethome3d.application.overrideAttrs (old: {
+      postInstall = (old.postInstall or "") + ''
+        wrapProgram $out/bin/sweethome3d \
+          --set _JAVA_AWT_WM_NONREPARENTING 1
+      '';
+    }))
     transmission_4
   ];
 
