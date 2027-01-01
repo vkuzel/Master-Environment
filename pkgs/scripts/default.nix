@@ -143,6 +143,13 @@ let
       runtimeInputs = [ bubblewrap git github-copilot-cli coreutils ];
     };
 
+    sweethome3d-copilot = mkScript {
+      name = "sweethome3d-copilot";
+      src = ./src/sweethome3d-copilot.py;
+      interpreter = py;
+      runtimeInputs = [ bubblewrap git github-copilot-cli coreutils ];
+    };
+
     dirty-writeback = mkScript {
       name = "dirty-writeback";
       src = ./src/dirty-writeback.sh;

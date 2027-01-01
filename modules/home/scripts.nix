@@ -24,5 +24,6 @@ in
     sway-rearrange-workspaces
     sway-rearrange-displays
     sway-screenshot
+    sweethome3d-copilot
   ];
 }
