@@ -109,6 +109,9 @@ in
     simple-scan
     (sweethome3d.application.overrideAttrs (old: {
       postInstall = (old.postInstall or "") + ''
+        substituteInPlace $out/bin/sweethome3d \
+          --replace-fail "-Dsun.java2d.opengl=true" \
+          "-Dsun.java2d.opengl=true -Dcom.eteks.sweethome3d.j3d.useOffScreen3DView=true"
         wrapProgram $out/bin/sweethome3d \
           --set _JAVA_AWT_WM_NONREPARENTING 1
       '';
